@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#ffa502;--secondary:#ff6348;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.1);--text:#fff;--dim:#aaa;--glow:rgba(255,165,2,0.4);--radius:14px;--transition:all 0.3s ease}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:-2}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 6px 2px rgba(255,255,255,0.8)}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(0.8)}50%{opacity:1;transform:scale(1.4)}}
+.admin-container{max-width:1200px;margin:0 auto;padding:20px}
+.admin-header{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:30px;margin-bottom:25px;border:1px solid var(--border);box-shadow:0 15px 40px rgba(0,0,0,0.5);text-align:center}
+.admin-header h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,#ffa502,#ff6348);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+.admin-header .admin-info{color:var(--dim);font-size:14px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:25px}
+.admin-card{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:25px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,0.4);transition:var(--transition)}
+.admin-card:hover{border-color:rgba(255,165,2,0.4);box-shadow:0 15px 40px var(--glow)}
+.admin-card h2{font-size:20px;font-weight:700;margin-bottom:20px;color:#ffa502;letter-spacing:1px}
+.admin-card h3{font-size:16px;font-weight:600;margin-bottom:15px;color:#ffa502}
+.upload-list{max-height:400px;overflow-y:auto;padding-right:5px}
+.upload-list::-webkit-scrollbar{width:5px}
+.upload-list::-webkit-scrollbar-thumb{background:rgba(255,165,2,0.4);border-radius:5px}
+.upload-item{background:rgba(255,255,255,0.03);border-radius:10px;padding:15px;margin-bottom:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.upload-item .file-info{flex:1;min-width:200px}
+.upload-item .file-name{font-weight:600;font-size:14px;color:#fff;word-break:break-all}
+.upload-item .file-meta{font-size:11px;color:var(--dim);margin-top:4px}
+.upload-item .file-actions{display:flex;gap:8px}
+.upload-item img,.upload-item video{max-width:80px;max-height:80px;border-radius:8px;object-fit:cover;border:1px solid var(--border)}
+.btn{padding:10px 20px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase}
+.btn-sm{padding:6px 14px;font-size:11px;border-radius:8px}
+.btn-primary{background:linear-gradient(135deg,#ffa502,#ff6348);color:#fff}
+.btn-danger{background:#ff4757;color:#fff}
+.btn-outline{background:transparent;color:#fff;border:1px solid var(--border)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px var(--glow)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat-card{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:20px;text-align:center;border:1px solid var(--border)}
+.stat-card .stat-number{font-size:36px;font-weight:900;background:linear-gradient(135deg,#ffa502,#ff6348);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card .stat-label{font-size:11px;color:var(--dim);margin-top:5px;text-transform:uppercase;letter-spacing:2px}
+.empty-state{text-align:center;padding:40px;color:var(--dim)}
+.empty-state .empty-icon{font-size:50px;margin-bottom:15px}
+.nav-toggle{position:fixed;top:20px;right:20px;z-index:100}
+.hamburger{width:40px;height:30px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.hamburger span{width:100%;height:3px;background:#fff;border-radius:3px;transition:all 0.3s}
+.nav-menu{position:absolute;top:50px;right:0;background:rgba(15,15,25,0.95);backdrop-filter:blur(20px);border-radius:15px;padding:15px;min-width:200px;display:none;flex-direction:column;gap:10px;border:1px solid var(--border)}
+.nav-menu.active{display:flex}
+.nav-menu a{color:#fff;text-decoration:none;padding:10px 15px;border-radius:10px;transition:all 0.3s;font-size:14px}
+.nav-menu a:hover{background:rgba(255,165,2,0.15);color:#ffa502}
+.upload-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.upload-preview img,.upload-preview video{max-width:120px;max-height:120px;border-radius:10px;object-fit:cover;border:1px solid var(--border)}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.tag-photo{background:rgba(0,210,255,0.2);color:#00d2ff}
+.tag-video{background:rgba(255,165,2,0.2);color:#ffa502}
+.admin-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.admin-tab{padding:10px 20px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--dim);cursor:pointer;font-size:13px;font-weight:600;transition:var(--transition)}
+.admin-tab.active,.admin-tab:hover{background:rgba(255,165,2,0.15);border-color:#ffa502;color:#ffa502}
+@media(max-width:768px){.admin-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.admin-header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="dashboard.html">Dashboard</a>
+<a href="pilih-group.html">Group</a>
+<a href="chat-global.html">Chat Global</a>
+<a href="profile.html">Profile</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
+</nav>
+<div class="admin-container">
+<div class="admin-header">
+<h1>Panel Admin</h1>
+<p class="admin-info" id="adminInfo"></p>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-number" id="statPhotos">0</div><div class="stat-label">Total Foto</div></div>
+<div class="stat-card"><div class="stat-number" id="statVideos">0</div><div class="stat-label">Total Video</div></div>
+<div class="stat-card"><div class="stat-number" id="statMembers">0</div><div class="stat-label">Member Group</div></div>
+<div class="stat-card"><div class="stat-number" id="statUploads">0</div><div class="stat-label">Upload Hari Ini</div></div>
+</div>
+<div class="admin-tabs">
+<button class="admin-tab active" onclick="switchTab('all')">Semua Upload</button>
+<button class="admin-tab" onclick="switchTab('photos')">Foto</button>
+<button class="admin-tab" onclick="switchTab('videos')">Video</button>
+<button class="admin-tab" onclick="switchTab('members')">Member</button>
+</div>
+<div class="admin-grid">
+<div class="admin-card">
+<h2>File Tersimpan</h2>
+<div class="upload-list" id="adminUploadList"></div>
+</div>
+<div class="admin-card">
+<h2>Preview File</h2>
+<div id="previewContainer" class="empty-state">
+<div class="empty-icon">📁</div>
+<p>Pilih file untuk melihat preview</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<150;t++){var n=document.createElement('div');n.classList.add('star');var s=3*Math.random()+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=100*Math.random()+'%';n.style.top=100*Math.random()+'%';n.style.setProperty('--duration',3*Math.random()+1.5+'s');n.style.setProperty('--delay',5*Math.random()+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('currentUser')||'null')}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function getUploads(){return JSON.parse(localStorage.getItem('uploads')||'[]')}
+function getUsers(){return JSON.parse(localStorage.getItem('users')||'[]')}
+function switchTab(t){document.querySelectorAll('.admin-tab').forEach(e=>e.classList.remove('active'));event.target.classList.add('active');loadUploads(t)}
+function loadUploads(f){
+var u=getUploads();var c=getCurrentUser();var l=document.getElementById('adminUploadList');
+var filtered=u.filter(function(e){return e.adminGroup===c.adminGroup});
+if(f==='photos')filtered=filtered.filter(function(e){return e.type==='photo'});
+if(f==='videos')filtered=filtered.filter(function(e){return e.type==='video'});
+if(f==='members'){loadMembers();return}
+if(filtered.length===0){l.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>Tidak ada file</p></div>';return}
+l.innerHTML=filtered.map(function(e){
+var tag=e.type==='photo'?'<span class="tag tag-photo">foto</span>':'<span class="tag tag-video">video</span>';
+return'<div class="upload-item">'+
+'<div class="file-info"><div class="file-name">'+e.fileName+'</div><div class="file-meta">'+tag+' | '+e.uploader+' | '+e.group+' | '+new Date(e.timestamp).toLocaleString()+'</div></div>'+
+'<div class="file-actions">'+
+'<button class="btn btn-sm btn-outline" onclick="previewFile(\''+e.data+'\',\''+e.type+'\')">Preview</button>'+
+'<a href="'+e.data+'" download="'+e.fileName+'" class="btn btn-sm btn-primary">Download</a>'+
+'<button class="btn btn-sm btn-danger" onclick="deleteFile(\''+e.id+'\')">Hapus</button>'+
+'</div></div>'
+}).join('');
+updateStats(filtered)
+}
+function loadMembers(){
+var u=getUsers();var c=getCurrentUser();
+var members=u.filter(function(e){return e.group===c.adminGroup && e.role==='member'});
+var l=document.getElementById('adminUploadList');
+if(members.length===0){l.innerHTML='<div class="empty-state"><div class="empty-icon">👤</div><p>Tidak ada member</p></div>';return}
+l.innerHTML=members.map(function(e){return'<div class="upload-item"><div class="file-info"><div class="file-name">'+e.username+'</div><div class="file-meta">'+e.phone+' | '+e.group+'</div></div></div>'}).join('')
+}
+function previewFile(d,t){
+var c=document.getElementById('previewContainer');
+if(t==='photo'){c.innerHTML='<img src="'+d+'" style="max-width:100%;max-height:300px;border-radius:10px">'}
+else{c.innerHTML='<video controls style="max-width:100%;max-height:300px;border-radius:10px"><source src="'+d+'"></video>'}
+}
+function deleteFile(i){
+var u=getUploads();var f=u.filter(function(e){return e.id!==i});
+localStorage.setItem('uploads',JSON.stringify(f));loadUploads('all')
+}
+function updateStats(f){
+document.getElementById('statPhotos').innerText=f.filter(function(e){return e.type==='photo'}).length;
+document.getElementById('statVideos').innerText=f.filter(function(e){return e.type==='video'}).length;
+document.getElementById('statUploads').innerText=f.filter(function(e){var d=new Date(e.timestamp);var t=new Date();return d.toDateString()===t.toDateString()}).length
+}
+initStars();
+var user=getCurrentUser();
+if(!user||user.role!=='admin'){window.location.href='dashboard.html'}
+document.getElementById('adminInfo').innerText='Admin Group: '+user.adminGroup+' | Username: '+user.username;
+var users=getUsers();var m=users.filter(function(e){return e.group===user.adminGroup&&e.role==='member'});
+document.getElementById('statMembers').innerText=m.length;
+loadUploads('all');
+</script>
+</body>
+</html>

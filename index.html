@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Collab-Uploads - Platform upload foto dan video dengan sistem group komunitas">
+<meta name="theme-color" content="#0f0f19">
+<title>Collab-Uploads - Home</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--darker:#0a0a14;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.12);--text:#fff;--text-dim:#aaa;--text-dimmer:#777;--glow:rgba(0,210,255,0.4);--glow-strong:rgba(0,210,255,0.7);--radius-sm:10px;--radius:16px;--radius-lg:24px;--transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7.woff2') format('woff2');font-weight:900;font-display:swap}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden;display:flex;justify-content:center;align-items:center;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(0,0,0,0.8) 0%,rgba(5,5,20,0.7) 50%,rgba(0,0,0,0.8) 100%);z-index:-2}
+body::after{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,210,255,0.08) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(146,141,171,0.06) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(58,123,213,0.04) 0%,transparent 60%);z-index:-1;animation:bgShift 20s ease-in-out infinite}
+@keyframes bgShift{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(1%,-1%) rotate(1deg)}66%{transform:translate(-1%,1%) rotate(-1deg)}}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 8px 3px rgba(255,255,255,0.7),0 0 20px 5px rgba(255,255,255,0.3),0 0 40px 8px rgba(200,220,255,0.15)}
+.star.bright{box-shadow:0 0 12px 5px rgba(255,255,255,0.9),0 0 30px 8px rgba(255,255,255,0.5),0 0 60px 12px rgba(200,220,255,0.25)}
+.star.blue{background:#00d2ff;box-shadow:0 0 10px 4px rgba(0,210,255,0.8),0 0 25px 6px rgba(0,210,255,0.4),0 0 50px 10px rgba(0,210,255,0.2)}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.7) translateY(0)}25%{opacity:0.6;transform:scale(1.1) translateY(-2px)}50%{opacity:1;transform:scale(1.5) translateY(-4px)}75%{opacity:0.6;transform:scale(1.1) translateY(-2px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-8px) rotate(1deg)}75%{transform:translateY(8px) rotate(-1deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px var(--glow)}50%{box-shadow:0 0 50px var(--glow-strong),0 0 80px rgba(0,210,255,0.3)}}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderGlow{0%,100%{border-color:rgba(255,255,255,0.12)}50%{border-color:rgba(0,210,255,0.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.main-wrapper{display:flex;flex-direction:column;align-items:center;gap:30px;animation:slideUp 0.8s ease-out}
+.hero{background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:var(--radius-lg);padding:70px 50px;width:580px;max-width:95vw;text-align:center;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.05);animation:borderGlow 4s ease-in-out infinite;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,transparent 30%,rgba(0,210,255,0.15) 50%,transparent 70%);z-index:-1;border-radius:var(--radius-lg);animation:shimmer 6s linear infinite;background-size:200% 200%}
+.hero .logo-icon{width:80px;height:80px;margin:0 auto 25px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;animation:float 6s ease-in-out infinite,pulse 3s ease-in-out infinite;box-shadow:0 20px 50px rgba(0,210,255,0.4)}
+.hero h1{font-size:48px;font-weight:900;letter-spacing:6px;margin-bottom:12px;background:linear-gradient(135deg,#00d2ff 0%,#928dab 50%,#3a7bd5 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientFlow 4s ease infinite;text-transform:uppercase;line-height:1.2}
+.hero .tagline{font-size:12px;color:var(--text-dim);margin-bottom:35px;letter-spacing:4px;text-transform:uppercase;font-weight:400}
+.hero .divider{width:60px;height:3px;background:linear-gradient(90deg,transparent,var(--primary),transparent);margin:0 auto 30px;border-radius:3px}
+.hero .desc{font-size:16px;color:#bbb;margin-bottom:45px;line-height:1.9;font-weight:400;max-width:450px;margin-left:auto;margin-right:auto}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:40px}
+.feature-item{background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);padding:20px 15px;border:1px solid var(--border);transition:var(--transition);text-align:center}
+.feature-item:hover{background:rgba(0,210,255,0.05);border-color:rgba(0,210,255,0.3);transform:translateY(-3px)}
+.feature-item .feature-icon{font-size:28px;margin-bottom:10px;display:block}
+.feature-item .feature-label{font-size:11px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase}
+.btn-group{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{padding:16px 45px;border-radius:var(--radius);border:none;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+.btn:hover::after{width:300px;height:300px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--text);box-shadow:0 10px 30px rgba(0,210,255,0.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px var(--glow-strong);animation:pulse 2s ease-in-out infinite}
+.btn-outline{background:transparent;color:var(--text);border:2px solid rgba(255,255,255,0.25)}
+.btn-outline:hover{transform:translateY(-3px);border-color:var(--primary);background:rgba(0,210,255,0.08);box-shadow:0 20px 50px rgba(0,210,255,0.2)}
+.nav-toggle{position:fixed;top:25px;right:25px;z-index:1000}
+.hamburger{width:44px;height:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:4px;transition:var(--transition)}
+.hamburger span{width:100%;height:3px;background:var(--text);border-radius:3px;transition:var(--transition);transform-origin:center}
+.hamburger:hover span{background:var(--primary)}
+.hamburger.active span:nth-child(1){transform:translateY(12px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-12px) rotate(-45deg)}
+.nav-menu{position:absolute;top:55px;right:0;background:rgba(10,10,20,0.97);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-radius:var(--radius);padding:20px;min-width:220px;display:none;flex-direction:column;gap:8px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8);animation:scaleIn 0.2s ease-out;transform-origin:top right}
+.nav-menu.active{display:flex}
+.nav-menu a{color:var(--text);text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm);transition:var(--transition);font-size:14px;font-weight:500;letter-spacing:0.5px}
+.nav-menu a:hover{background:rgba(0,210,255,0.1);color:var(--primary)}
+.nav-menu .nav-divider{height:1px;background:var(--border);margin:5px 0}
+.nav-menu .nav-user{padding:12px 18px;font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px}
+.footer-text{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--text-dimmer);letter-spacing:3px;text-transform:uppercase;animation:fadeIn 2s ease-out}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,71,87,0.95);color:#fff;padding:14px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:2000;animation:slideUp 0.3s ease-out;box-shadow:0 10px 30px rgba(255,71,87,0.4);display:none}
+.toast.show{display:block}
+@media(max-width:768px){.hero{padding:50px 30px;width:92vw}.hero h1{font-size:32px;letter-spacing:3px}.feature-grid{grid-template-columns:1fr 1fr;gap:10px}.btn-group{flex-direction:column;align-items:center}.btn{width:100%;max-width:300px}}
+@media(max-width:480px){.hero{padding:35px 20px}.hero h1{font-size:26px}.feature-grid{grid-template-columns:1fr}.desc{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav-toggle">
+<div class="hamburger" id="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<div class="nav-user" id="navUserLabel">menu navigasi</div>
+<div class="nav-divider"></div>
+<a href="index.html">🏠 Home</a>
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="pilih-group.html">👥 Pilih Group</a>
+<a href="chat-global.html">💬 Chat Global</a>
+<a href="profile.html">👤 Profile</a>
+<div class="nav-divider"></div>
+<a href="#" onclick="logout()" style="color:#ff4757">🚪 Logout</a>
+</div>
+</nav>
+<div class="main-wrapper">
+<div class="hero">
+<div class="logo-icon">CU</div>
+<h1>Collab-Uploads</h1>
+<p class="tagline">developer by all</p>
+<div class="divider"></div>
+<p class="desc">Platform upload foto dan video premium dengan sistem group komunitas. Bagikan momen terbaikmu, terhubung dengan sesama kreator, dan bangun portofolio visualmu.</p>
+<div class="feature-grid">
+<div class="feature-item"><span class="feature-icon">📸</span><span class="feature-label">Upload Foto</span></div>
+<div class="feature-item"><span class="feature-icon">🎬</span><span class="feature-label">Upload Video</span></div>
+<div class="feature-item"><span class="feature-icon">👥</span><span class="feature-label">Group System</span></div>
+<div class="feature-item"><span class="feature-icon">💬</span><span class="feature-label">Chat Global</span></div>
+<div class="feature-item"><span class="feature-icon">🔒</span><span class="feature-label">Multi-Role</span></div>
+<div class="feature-item"><span class="feature-icon">☁️</span><span class="feature-label">Cloud Storage</span></div>
+</div>
+<div class="btn-group">
+<a href="login.html" class="btn btn-primary">login sekarang</a>
+<a href="register.html" class="btn btn-outline">daftar akun</a>
+</div>
+</div>
+</div>
+<p class="footer-text">&copy; 2024 collab-uploads · all rights reserved</p>
+<script>
+window.DIZX_VERSION='v6.0.0-quantum';
+window.DIZX_PROTOCOL='active';
+function initStars(){var container=document.getElementById('stars');var count=200;for(var i=0;i<count;i++){var star=document.createElement('div');var type=Math.random();if(type<0.1){star.classList.add('star','blue')}else if(type<0.3){star.classList.add('star','bright')}else{star.classList.add('star')}var size=Math.random()*4+1;star.style.width=size+'px';star.style.height=size+'px';star.style.left=Math.random()*100+'%';star.style.top=Math.random()*100+'%';star.style.setProperty('--duration',(Math.random()*4+2)+'s');star.style.setProperty('--delay',(Math.random()*8)+'s');container.appendChild(star)}}
+function toggleMenu(){var menu=document.getElementById('navMenu');var hamburger=document.getElementById('hamburger');menu.classList.toggle('active');hamburger.classList.toggle('active')}
+function getCurrentUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch(e){return null}}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function showToast(msg){var toast=document.getElementById('toast');toast.innerText=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)}
+document.addEventListener('click',function(e){var menu=document.getElementById('navMenu');var hamburger=document.getElementById('hamburger');var nav=document.querySelector('.nav-toggle');if(!nav.contains(e.target)&&menu.classList.contains('active')){menu.classList.remove('active');hamburger.classList.remove('active')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var menu=document.getElementById('navMenu');var hamburger=document.getElementById('hamburger');menu.classList.remove('active');hamburger.classList.remove('active')}});
+initStars();
+if(getCurrentUser()){window.location.href='dashboard.html'}
+console.log('%c DIZX AI v6 %c Active %c by dizofficial','background:#0f0f19;color:#00d2ff;padding:8px 12px;border-radius:6px 0 0 6px;font-weight:bold','background:#00d2ff;color:#0f0f19;padding:8px 12px;border-radius:0 6px 6px 0','color:#aaa;margin-left:8px');
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Daftar akun baru di Collab-Uploads - Platform upload foto dan video">
+<meta name="theme-color" content="#0f0f19">
+<title>Register - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.12);--text:#fff;--text-dim:#aaa;--text-dimmer:#777;--glow:rgba(0,210,255,0.4);--glow-strong:rgba(0,210,255,0.7);--radius-sm:10px;--radius:16px;--radius-lg:24px;--transition:all 0.35s cubic-bezier(0.4,0,0.2,1);--danger:#ff4757;--success:#2ed573;--warning:#ffa502}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7.woff2') format('woff2');font-weight:900;font-display:swap}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden;display:flex;justify-content:center;align-items:center;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(0,0,0,0.8) 0%,rgba(5,5,20,0.7) 50%,rgba(0,0,0,0.8) 100%);z-index:-2}
+body::after{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,210,255,0.08) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(46,213,115,0.06) 0%,transparent 50%);z-index:-1;animation:bgShift 20s ease-in-out infinite}
+@keyframes bgShift{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(1%,-1%) rotate(1deg)}66%{transform:translate(-1%,1%) rotate(-1deg)}}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 8px 3px rgba(255,255,255,0.7),0 0 20px 5px rgba(255,255,255,0.3)}
+.star.bright{box-shadow:0 0 12px 5px rgba(255,255,255,0.9),0 0 30px 8px rgba(255,255,255,0.5)}
+.star.green{background:#2ed573;box-shadow:0 0 10px 4px rgba(46,213,115,0.8),0 0 25px 6px rgba(46,213,115,0.4)}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.7) translateY(0)}25%{opacity:0.6;transform:scale(1.1) translateY(-2px)}50%{opacity:1;transform:scale(1.5) translateY(-4px)}75%{opacity:0.6;transform:scale(1.1) translateY(-2px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px var(--glow)}50%{box-shadow:0 0 50px var(--glow-strong)}}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderGlow{0%,100%{border-color:rgba(255,255,255,0.12)}50%{border-color:rgba(46,213,115,0.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes progressGrow{from{width:0%}to{width:100%}}
+.auth-container{animation:slideUp 0.6s ease-out}
+.auth-box{background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:var(--radius-lg);padding:50px 45px;width:480px;max-width:95vw;text-align:center;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.05);animation:borderGlow 5s ease-in-out infinite;position:relative;overflow:hidden}
+.auth-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,transparent 30%,rgba(46,213,115,0.1) 50%,transparent 70%);z-index:-1;border-radius:var(--radius-lg);animation:shimmer 6s linear infinite;background-size:200% 200%}
+.auth-box .logo-icon{width:70px;height:70px;margin:0 auto 20px;background:linear-gradient(135deg,var(--success),#7bed9f);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:35px;font-weight:900;animation:float 4s ease-in-out infinite,pulse 3s ease-in-out infinite;box-shadow:0 15px 40px rgba(46,213,115,0.4)}
+.auth-box h1{font-size:32px;font-weight:900;letter-spacing:5px;margin-bottom:5px;background:linear-gradient(135deg,#2ed573 0%,#fff 50%,#7bed9f 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientFlow 4s ease infinite;text-transform:uppercase}
+.auth-box .subtitle{font-size:12px;color:var(--text-dim);margin-bottom:30px;letter-spacing:3px;text-transform:uppercase}
+.auth-box .divider{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--success),transparent);margin:0 auto 20px;border-radius:2px}
+.step-indicator{display:flex;justify-content:center;gap:8px;margin-bottom:25px}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:var(--transition)}
+.step-dot.active{background:var(--success);box-shadow:0 0 10px rgba(46,213,115,0.5)}
+.step-dot.done{background:var(--success)}
+.form-step{display:none;animation:scaleIn 0.3s ease-out}
+.form-step.active{display:block}
+.input-group{margin-bottom:16px;text-align:left;position:relative}
+.input-group label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.input-group input{width:100%;padding:14px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:15px;outline:none;transition:var(--transition);font-family:inherit}
+.input-group input:focus{border-color:var(--success);box-shadow:0 0 25px rgba(46,213,115,0.2);background:rgba(255,255,255,0.07)}
+.input-group input::placeholder{color:var(--text-dimmer)}
+.input-group .input-icon{position:absolute;right:16px;top:38px;font-size:16px;color:var(--text-dimmer);pointer-events:none}
+.input-group .validation-icon{position:absolute;right:40px;top:38px;font-size:14px;display:none}
+.input-group.valid .validation-icon{display:block;color:var(--success)}
+.input-group.invalid .validation-icon{display:block;color:var(--danger)}
+.input-group .hint-text{font-size:10px;color:var(--text-dimmer);margin-top:4px}
+.password-strength{margin-top:8px;height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+.password-strength-bar{height:100%;border-radius:2px;transition:width 0.4s ease;width:0%}
+.strength-weak{background:var(--danger)}
+.strength-medium{background:var(--warning)}
+.strength-strong{background:var(--success)}
+.strength-text{font-size:10px;margin-top:4px;text-align:right}
+.btn{width:100%;padding:16px;border-radius:var(--radius);border:none;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+.btn:hover::after{width:400px;height:400px}
+.btn-primary{background:linear-gradient(135deg,var(--success),#7bed9f);color:#000;box-shadow:0 10px 30px rgba(46,213,115,0.3);margin-bottom:12px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(46,213,115,0.5)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--success);background:rgba(46,213,115,0.06)}
+.btn-back{background:transparent;color:var(--text-dim);border:1px solid var(--border);margin-bottom:12px}
+.btn-back:hover{border-color:var(--text-dim);background:rgba(255,255,255,0.04)}
+.error-msg{background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);color:var(--danger);padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:15px;display:none;animation:shake 0.4s ease-out}
+.error-msg.show{display:block}
+.success-msg{background:rgba(46,213,115,0.1);border:1px solid rgba(46,213,115,0.3);color:var(--success);padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:15px;display:none}
+.success-msg.show{display:block}
+.terms-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;font-size:12px;color:var(--text-dim);text-align:left}
+.terms-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--success);cursor:pointer;margin-top:2px;flex-shrink:0}
+.terms-row a{color:var(--success);text-decoration:none;font-weight:600}
+.terms-row a:hover{text-decoration:underline}
+.switch-text{margin-top:20px;font-size:13px;color:var(--text-dim)}
+.switch-text a{color:var(--primary);text-decoration:none;font-weight:700;transition:var(--transition)}
+.switch-text a:hover{text-decoration:underline}
+.nav-toggle{position:fixed;top:25px;right:25px;z-index:1000}
+.hamburger{width:44px;height:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:4px;transition:var(--transition)}
+.hamburger span{width:100%;height:3px;background:var(--text);border-radius:3px;transition:var(--transition);transform-origin:center}
+.hamburger:hover span{background:var(--success)}
+.nav-menu{position:absolute;top:55px;right:0;background:rgba(10,10,20,0.97);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-radius:var(--radius);padding:20px;min-width:220px;display:none;flex-direction:column;gap:8px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8);animation:scaleIn 0.2s ease-out;transform-origin:top right}
+.nav-menu.active{display:flex}
+.nav-menu a{color:var(--text);text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm);transition:var(--transition);font-size:14px;font-weight:500}
+.nav-menu a:hover{background:rgba(46,213,115,0.1);color:var(--success)}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:14px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:2000;animation:slideUp 0.3s ease-out;box-shadow:0 10px 30px rgba(46,213,115,0.4);display:none}
+.toast.show{display:block}
+.toast-success{background:rgba(46,213,115,0.95);color:#000}
+.toast-error{background:rgba(255,71,87,0.95);color:#fff}
+@media(max-width:480px){.auth-box{padding:35px 22px}.auth-box h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="index.html">🏠 Home</a>
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="pilih-group.html">👥 Pilih Group</a>
+<a href="chat-global.html">💬 Chat Global</a>
+<a href="profile.html">👤 Profile</a>
+<div class="nav-divider" style="height:1px;background:var(--border);margin:5px 0"></div>
+<a href="#" onclick="logout()" style="color:#ff4757">🚪 Logout</a>
+</div>
+</nav>
+<div class="auth-container">
+<div class="auth-box">
+<div class="logo-icon">CU</div>
+<h1>Collab-Uploads</h1>
+<p class="subtitle">Daftar Akun Baru</p>
+<div class="divider"></div>
+<div class="step-indicator">
+<div class="step-dot active" id="stepDot1"></div>
+<div class="step-dot" id="stepDot2"></div>
+<div class="step-dot" id="stepDot3"></div>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+<div class="success-msg" id="successMsg"></div>
+<form id="registerForm">
+<div class="form-step active" id="step1">
+<div class="input-group">
+<label>Username</label>
+<input type="text" id="regUsername" placeholder="Pilih username unik" required autocomplete="off" oninput="validateUsername()">
+<span class="input-icon">👤</span>
+<span class="validation-icon" id="usernameValidation">✓</span>
+<div class="hint-text">Minimal 4 karakter, huruf dan angka saja</div>
+</div>
+<div class="input-group">
+<label>Nomor Telepon</label>
+<input type="text" id="regPhone" placeholder="Masukkan nomor telepon aktif" required autocomplete="off" oninput="validatePhone()">
+<span class="input-icon">📱</span>
+<span class="validation-icon" id="phoneValidation">✓</span>
+<div class="hint-text">Format: 08xxxxxxxxxx</div>
+</div>
+<button type="button" class="btn btn-primary" onclick="nextStep(1)">Lanjutkan</button>
+</div>
+<div class="form-step" id="step2">
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="regPassword" placeholder="Buat password kuat" required autocomplete="new-password" oninput="validatePassword()">
+<span class="input-icon">🔒</span>
+<span class="validation-icon" id="passwordValidation">✓</span>
+<div class="password-strength"><div class="password-strength-bar" id="strengthBar"></div></div>
+<div class="strength-text" id="strengthText"></div>
+</div>
+<div class="input-group">
+<label>Konfirmasi Password</label>
+<input type="password" id="regConfirmPassword" placeholder="Ulangi password" required autocomplete="new-password" oninput="validateConfirmPassword()">
+<span class="input-icon">🔒</span>
+<span class="validation-icon" id="confirmValidation">✓</span>
+</div>
+<div style="display:flex;gap:10px">
+<button type="button" class="btn btn-back" onclick="prevStep(2)">← Kembali</button>
+<button type="button" class="btn btn-primary" onclick="nextStep(2)">Lanjutkan</button>
+</div>
+</div>
+<div class="form-step" id="step3">
+<div class="terms-row">
+<input type="checkbox" id="agreeTerms" required>
+<label for="agreeTerms">Saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Kebijakan Privasi</a> Collab-Uploads</label>
+</div>
+<div class="terms-row">
+<input type="checkbox" id="agreeAge">
+<label for="agreeAge">Saya menyatakan bahwa saya berusia minimal 13 tahun</label>
+</div>
+<div style="display:flex;gap:10px">
+<button type="button" class="btn btn-back" onclick="prevStep(3)">← Kembali</button>
+<button type="submit" class="btn btn-primary" id="submitBtn" disabled>Daftar Sekarang</button>
+</div>
+</div>
+</form>
+<p class="switch-text">Sudah punya akun? <a href="login.html">Login di sini</a></p>
+</div>
+</div>
+<script>
+var currentStep=1;
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<180;t++){var n=document.createElement('div');var r=Math.random();if(r<0.08)n.classList.add('star','green');else if(r<0.25)n.classList.add('star','bright');else n.classList.add('star');var s=Math.random()*4+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=Math.random()*100+'%';n.style.top=Math.random()*100+'%';n.style.setProperty('--duration',(Math.random()*4+2)+'s');n.style.setProperty('--delay',(Math.random()*8)+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch(e){return null}}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function showToast(m,t){var toast=document.getElementById('toast');toast.innerText=m;toast.className='toast toast-'+(t||'success');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)}
+function validateUsername(){
+var u=document.getElementById('regUsername');var g=document.getElementById('regUsername').parentElement;
+var val=u.value.trim();var icon=document.getElementById('usernameValidation');
+if(val.length>=4&&/^[a-zA-Z0-9_]+$/.test(val)){g.classList.add('valid');g.classList.remove('invalid');icon.style.display='block';icon.style.color='#2ed573'}else if(val.length>0){g.classList.add('invalid');g.classList.remove('valid');icon.style.display='block';icon.style.color='#ff4757'}else{g.classList.remove('valid','invalid');icon.style.display='none'}
+}
+function validatePhone(){
+var p=document.getElementById('regPhone');var g=document.getElementById('regPhone').parentElement;
+var val=p.value.trim();var icon=document.getElementById('phoneValidation');
+if(/^08[0-9]{8,11}$/.test(val)){g.classList.add('valid');g.classList.remove('invalid');icon.style.display='block';icon.style.color='#2ed573'}else if(val.length>0){g.classList.add('invalid');g.classList.remove('valid');icon.style.display='block';icon.style.color='#ff4757'}else{g.classList.remove('valid','invalid');icon.style.display='none'}
+}
+function validatePassword(){
+var p=document.getElementById('regPassword');var g=document.getElementById('regPassword').parentElement;
+var val=p.value;var icon=document.getElementById('passwordValidation');
+var bar=document.getElementById('strengthBar');var txt=document.getElementById('strengthText');
+var score=0;if(val.length>=8)score++;if(/[A-Z]/.test(val))score++;if(/[0-9]/.test(val))score++;if(/[^A-Za-z0-9]/.test(val))score++;
+bar.className='password-strength-bar';if(score<=1){bar.classList.add('strength-weak');bar.style.width='25%';txt.innerText='Lemah';txt.style.color='#ff4757'}else if(score<=2){bar.classList.add('strength-medium');bar.style.width='50%';txt.innerText='Sedang';txt.style.color='#ffa502'}else if(score<=3){bar.classList.add('strength-medium');bar.style.width='75%';txt.innerText='Kuat';txt.style.color='#2ed573'}else{bar.classList.add('strength-strong');bar.style.width='100%';txt.innerText='Sangat Kuat';txt.style.color='#2ed573'}
+if(score>=3){g.classList.add('valid');g.classList.remove('invalid');icon.style.display='block';icon.style.color='#2ed573'}else if(val.length>0){g.classList.add('invalid');g.classList.remove('valid');icon.style.display='block';icon.style.color='#ff4757'}else{g.classList.remove('valid','invalid');icon.style.display='none';bar.style.width='0%';txt.innerText=''}
+validateConfirmPassword()
+}
+function validateConfirmPassword(){
+var p=document.getElementById('regPassword').value;
+var c=document.getElementById('regConfirmPassword');var g=document.getElementById('regConfirmPassword').parentElement;
+var val=c.value;var icon=document.getElementById('confirmValidation');
+if(val.length>0&&val===p){g.classList.add('valid');g.classList.remove('invalid');icon.style.display='block';icon.style.color='#2ed573'}else if(val.length>0){g.classList.add('invalid');g.classList.remove('valid');icon.style.display='block';icon.style.color='#ff4757'}else{g.classList.remove('valid','invalid');icon.style.display='none'}
+}
+function updateStepDots(s){
+for(var i=1;i<=3;i++){var d=document.getElementById('stepDot'+i);d.classList.remove('active','done');if(i<s)d.classList.add('done');if(i===s)d.classList.add('active')}
+}
+function nextStep(s){
+var error=document.getElementById('errorMsg');error.classList.remove('show');
+if(s===1){
+var u=document.getElementById('regUsername').value.trim();
+var p=document.getElementById('regPhone').value.trim();
+if(!u||u.length<4){error.innerText='Username minimal 4 karakter.';error.classList.add('show');return}
+if(!/^[a-zA-Z0-9_]+$/.test(u)){error.innerText='Username hanya boleh huruf, angka, dan underscore.';error.classList.add('show');return}
+if(!/^08[0-9]{8,11}$/.test(p)){error.innerText='Nomor telepon tidak valid. Gunakan format 08xxxxxxxxxx.';error.classList.add('show');return}
+var users=JSON.parse(localStorage.getItem('users')||'[]');
+if(users.find(function(e){return e.username===u})){error.innerText='Username sudah digunakan.';error.classList.add('show');return}
+if(users.find(function(e){return e.phone===p})){error.innerText='Nomor telepon sudah terdaftar.';error.classList.add('show');return}
+}
+if(s===2){
+var pw=document.getElementById('regPassword').value;
+var cp=document.getElementById('regConfirmPassword').value;
+if(pw.length<6){error.innerText='Password minimal 6 karakter.';error.classList.add('show');return}
+if(pw!==cp){error.innerText='Password dan konfirmasi tidak cocok.';error.classList.add('show');return}
+}
+currentStep=s+1;updateStepDots(currentStep);
+document.querySelectorAll('.form-step').forEach(function(e){e.classList.remove('active')});
+document.getElementById('step'+(s+1)).classList.add('active')
+}
+function prevStep(s){currentStep=s-1;updateStepDots(currentStep);document.querySelectorAll('.form-step').forEach(function(e){e.classList.remove('active')});document.getElementById('step'+(s-1)).classList.add('active')}
+function checkTerms(){
+var t=document.getElementById('agreeTerms');var a=document.getElementById('agreeAge');
+document.getElementById('submitBtn').disabled=!(t.checked&&a.checked)
+}
+document.getElementById('agreeTerms').addEventListener('change',checkTerms);
+document.getElementById('agreeAge').addEventListener('change',checkTerms);
+document.getElementById('registerForm').addEventListener('submit',function(e){
+e.preventDefault();
+var error=document.getElementById('errorMsg');error.classList.remove('show');
+if(!document.getElementById('agreeTerms').checked){error.innerText='Anda harus menyetujui Syarat & Ketentuan.';error.classList.add('show');return}
+if(!document.getElementById('agreeAge').checked){error.innerText='Anda harus menyatakan usia minimal 13 tahun.';error.classList.add('show');return}
+var username=document.getElementById('regUsername').value.trim();
+var phone=document.getElementById('regPhone').value.trim();
+var password=document.getElementById('regPassword').value;
+var users=JSON.parse(localStorage.getItem('users')||'[]');
+var newUser={id:Date.now(),username:username,phone:phone,password:password,role:users.length===0?'owner':'member',group:'',bio:'',profilePic:'',joinDate:new Date().toISOString()};
+users.push(newUser);localStorage.setItem('users',JSON.stringify(users));
+var success=document.getElementById('successMsg');
+success.innerText='Pendaftaran berhasil! Mengalihkan ke halaman login...';
+success.classList.add('show');
+document.getElementById('submitBtn').disabled=true;
+setTimeout(function(){window.location.href='login.html'},1500)
+});
+document.addEventListener('click',function(e){var menu=document.getElementById('navMenu');var nav=document.querySelector('.nav-toggle');if(!nav.contains(e.target)&&menu.classList.contains('active')){menu.classList.remove('active')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('navMenu').classList.remove('active')}});
+initStars();
+if(getCurrentUser()){window.location.href='dashboard.html'}
+</script>
+</body>
+</html>

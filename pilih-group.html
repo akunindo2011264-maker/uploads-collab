@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pilih Group - Collab-Uploads">
+<meta name="theme-color" content="#0f0f19">
+<title>Pilih Group - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.1);--text:#fff;--dim:#aaa;--dimmer:#666;--glow:rgba(0,210,255,0.4);--radius:16px;--radius-sm:10px;--transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:-2}
+body::after{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,210,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(146,141,171,0.04) 0%,transparent 50%);z-index:-1}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 6px 2px rgba(255,255,255,0.7)}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(0.7)}50%{opacity:1;transform:scale(1.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes borderGlow{0%,100%{border-color:rgba(255,255,255,0.1)}50%{border-color:rgba(0,210,255,0.4)}}
+.page-wrapper{max-width:1100px;margin:0 auto;padding:25px;animation:slideUp 0.6s ease-out}
+.page-header{background:var(--glass);backdrop-filter:blur(30px);border-radius:var(--radius);padding:35px 40px;margin-bottom:30px;border:1px solid var(--border);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);animation:borderGlow 5s ease-in-out infinite}
+.page-header h1{font-size:34px;font-weight:900;background:linear-gradient(135deg,#00d2ff,#928dab);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+.page-header p{color:var(--dim);font-size:14px}
+.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:30px}
+.group-card{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:35px 30px;text-align:center;border:1px solid var(--border);cursor:pointer;transition:var(--transition);text-decoration:none;color:var(--text);display:block;position:relative;overflow:hidden;animation:scaleIn 0.5s ease-out}
+.group-card:hover{transform:translateY(-8px);box-shadow:0 25px 60px rgba(0,0,0,0.7)}
+.group-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;transition:var(--transition)}
+.group-card.narex::before{background:linear-gradient(90deg,#ff6b6b,#ee5a24)}
+.group-card.azeline::before{background:linear-gradient(90deg,#a29bfe,#6c5ce7)}
+.group-card.temanvirtual::before{background:linear-gradient(90deg,#2ed573,#7bed9f)}
+.group-card.virtuaspace::before{background:linear-gradient(90deg,#ffa502,#ff6348)}
+.group-card.narex:hover{border-color:rgba(255,107,107,0.4);box-shadow:0 25px 60px rgba(255,107,107,0.2)}
+.group-card.azeline:hover{border-color:rgba(162,155,254,0.4);box-shadow:0 25px 60px rgba(162,155,254,0.2)}
+.group-card.temanvirtual:hover{border-color:rgba(46,213,115,0.4);box-shadow:0 25px 60px rgba(46,213,115,0.2)}
+.group-card.virtuaspace:hover{border-color:rgba(255,165,2,0.4);box-shadow:0 25px 60px rgba(255,165,2,0.2)}
+.group-card .card-icon{width:90px;height:90px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:45px;animation:float 4s ease-in-out infinite}
+.group-card.narex .card-icon{background:linear-gradient(135deg,#ff6b6b,#ee5a24);box-shadow:0 15px 40px rgba(255,107,107,0.4)}
+.group-card.azeline .card-icon{background:linear-gradient(135deg,#a29bfe,#6c5ce7);box-shadow:0 15px 40px rgba(162,155,254,0.4)}
+.group-card.temanvirtual .card-icon{background:linear-gradient(135deg,#2ed573,#7bed9f);box-shadow:0 15px 40px rgba(46,213,115,0.4)}
+.group-card.virtuaspace .card-icon{background:linear-gradient(135deg,#ffa502,#ff6348);box-shadow:0 15px 40px rgba(255,165,2,0.4)}
+.group-card h2{font-size:24px;font-weight:800;margin-bottom:8px}
+.group-card.narex h2{color:#ff6b6b}
+.group-card.azeline h2{color:#a29bfe}
+.group-card.temanvirtual h2{color:#2ed573}
+.group-card.virtuaspace h2{color:#ffa502}
+.group-card .card-desc{font-size:13px;color:var(--dim);margin-bottom:18px;line-height:1.6}
+.group-card .card-stats{display:flex;justify-content:center;gap:25px;font-size:12px;color:var(--dimmer)}
+.group-card .card-stats span{display:flex;align-items:center;gap:6px}
+.group-card .card-stats strong{color:var(--text);font-size:16px}
+.group-card .card-badge{position:absolute;top:15px;right:15px;padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.group-card.narex .card-badge{background:rgba(255,107,107,0.2);color:#ff6b6b}
+.group-card.azeline .card-badge{background:rgba(162,155,254,0.2);color:#a29bfe}
+.group-card.temanvirtual .card-badge{background:rgba(46,213,115,0.2);color:#2ed573}
+.group-card.virtuaspace .card-badge{background:rgba(255,165,2,0.2);color:#ffa502}
+.group-card .selected-indicator{position:absolute;top:15px;left:15px;width:30px;height:30px;border-radius:50%;background:rgba(46,213,115,0.3);display:none;align-items:center;justify-content:center;font-size:16px;color:#2ed573}
+.group-card.selected .selected-indicator{display:flex}
+.group-card.selected{border-color:rgba(46,213,115,0.5)!important;box-shadow:0 0 30px rgba(46,213,115,0.2)!important}
+.info-banner{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:20px 25px;margin-bottom:30px;border:1px solid var(--border);display:flex;align-items:center;gap:15px;font-size:13px;color:var(--dim)}
+.info-banner .info-icon{font-size:30px;flex-shrink:0}
+.btn{padding:14px 30px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:1px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase}
+.btn-primary{background:linear-gradient(135deg,#2ed573,#7bed9f);color:#000;box-shadow:0 8px 25px rgba(46,213,115,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(46,213,115,0.5)}
+.btn-outline{background:transparent;color:#fff;border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary);background:rgba(0,210,255,0.06)}
+.action-bar{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.nav-toggle{position:fixed;top:25px;right:25px;z-index:1000}
+.hamburger{width:44px;height:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:4px}
+.hamburger span{width:100%;height:3px;background:var(--text);border-radius:3px;transition:var(--transition)}
+.hamburger:hover span{background:var(--primary)}
+.nav-menu{position:absolute;top:55px;right:0;background:rgba(10,10,20,0.97);backdrop-filter:blur(40px);border-radius:var(--radius);padding:20px;min-width:220px;display:none;flex-direction:column;gap:8px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.nav-menu.active{display:flex}
+.nav-menu a{color:var(--text);text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm);transition:var(--transition);font-size:14px}
+.nav-menu a:hover{background:rgba(0,210,255,0.1);color:var(--primary)}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:14px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:3000;animation:slideUp 0.3s ease-out;display:none}
+.toast.show{display:block}
+.toast-success{background:rgba(46,213,115,0.95);color:#000}
+.toast-error{background:rgba(255,71,87,0.95);color:#fff}
+@media(max-width:768px){.group-grid{grid-template-columns:1fr}.page-header h1{font-size:26px}.group-card h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="pilih-group.html">👥 Pilih Group</a>
+<a href="chat-global.html">💬 Chat Global</a>
+<a href="profile.html">👤 Profile</a>
+<a href="#" onclick="logout()" style="color:#ff4757">🚪 Logout</a>
+</div>
+</nav>
+<div class="page-wrapper">
+<div class="page-header">
+<h1>Pilih Group Upload</h1>
+<p>Pilih salah satu group untuk mulai upload foto dan video. Setiap member wajib memilih group terlebih dahulu.</p>
+</div>
+<div class="info-banner">
+<span class="info-icon">ℹ️</span>
+<span>Klik salah satu group di bawah untuk memilih. Setelah memilih, kamu akan diarahkan ke halaman group tersebut untuk upload foto dan video. Admin hanya bisa mengakses group yang diizinkan.</span>
+</div>
+<div class="group-grid">
+<a href="group-narex.html" class="group-card narex" onclick="selectGroup(event,'Narex','group-narex.html')">
+<div class="selected-indicator">✓</div>
+<span class="card-badge">group 1</span>
+<div class="card-icon">💀</div>
+<h2>Narex</h2>
+<p class="card-desc">Komunitas Narex - Tempat berbagi momen epik bersama teman-teman Narex. Upload foto dan video terbaikmu.</p>
+<div class="card-stats">
+<span>📸 <strong id="narexPhotos">0</strong> foto</span>
+<span>🎬 <strong id="narexVideos">0</strong> video</span>
+<span>👥 <strong id="narexMembers">0</strong> member</span>
+</div>
+</a>
+<a href="group-azeline.html" class="group-card azeline" onclick="selectGroup(event,'Azeline','group-azeline.html')">
+<div class="selected-indicator">✓</div>
+<span class="card-badge">group 2</span>
+<div class="card-icon">🌸</div>
+<h2>Azeline</h2>
+<p class="card-desc">Komunitas Azeline - Tempat berbagi momen spesial bersama teman-teman Azeline. Upload foto dan video terbaikmu.</p>
+<div class="card-stats">
+<span>📸 <strong id="azelinePhotos">0</strong> foto</span>
+<span>🎬 <strong id="azelineVideos">0</strong> video</span>
+<span>👥 <strong id="azelineMembers">0</strong> member</span>
+</div>
+</a>
+<a href="group-temanvirtual.html" class="group-card temanvirtual" onclick="selectGroup(event,'TemanVirtual','group-temanvirtual.html')">
+<div class="selected-indicator">✓</div>
+<span class="card-badge">group 3</span>
+<div class="card-icon">🤖</div>
+<h2>TemanVirtual</h2>
+<p class="card-desc">Komunitas TemanVirtual - Tempat berbagi momen seru bersama teman-teman virtual. Upload foto dan video terbaikmu.</p>
+<div class="card-stats">
+<span>📸 <strong id="temanvirtualPhotos">0</strong> foto</span>
+<span>🎬 <strong id="temanvirtualVideos">0</strong> video</span>
+<span>👥 <strong id="temanvirtualMembers">0</strong> member</span>
+</div>
+</a>
+<a href="group-virtuaspace.html" class="group-card virtuaspace" onclick="selectGroup(event,'VirtuaSpace','group-virtuaspace.html')">
+<div class="selected-indicator">✓</div>
+<span class="card-badge">group 4</span>
+<div class="card-icon">🚀</div>
+<h2>VirtuaSpace</h2>
+<p class="card-desc">Komunitas VirtuaSpace - Tempat berbagi momen futuristik bersama teman-teman VirtuaSpace. Upload foto dan video terbaikmu.</p>
+<div class="card-stats">
+<span>📸 <strong id="virtuaspacePhotos">0</strong> foto</span>
+<span>🎬 <strong id="virtuaspaceVideos">0</strong> video</span>
+<span>👥 <strong id="virtuaspaceMembers">0</strong> member</span>
+</div>
+</a>
+</div>
+<div class="action-bar">
+<a href="dashboard.html" class="btn btn-outline">← Kembali ke Dashboard</a>
+</div>
+</div>
+<script>
+var selectedGroup=null;
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<150;t++){var n=document.createElement('div');n.classList.add('star');var s=Math.random()*4+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=Math.random()*100+'%';n.style.top=Math.random()*100+'%';n.style.setProperty('--duration',(Math.random()*4+2)+'s');n.style.setProperty('--delay',(Math.random()*8)+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('currentUser')||'null')}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function getUploads(){return JSON.parse(localStorage.getItem('uploads')||'[]')}
+function getUsers(){return JSON.parse(localStorage.getItem('users')||'[]')}
+function showToast(m,t){var toast=document.getElementById('toast');toast.innerText=m;toast.className='toast toast-'+(t||'success');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)}
+function saveUserGroup(g){
+var user=getCurrentUser();if(!user)return;
+user.group=g;localStorage.setItem('currentUser',JSON.stringify(user));
+var users=getUsers();var idx=users.findIndex(function(e){return e.id===user.id});
+if(idx!==-1){users[idx].group=g;localStorage.setItem('users',JSON.stringify(users))}
+}
+function selectGroup(e,g,url){
+e.preventDefault();
+var user=getCurrentUser();
+if(!user){window.location.href='login.html';return}
+if(user.role==='admin'&&user.adminGroup!==g){
+var allowedGroup=user.adminGroup||'';
+var groupPage={'Narex':'group-narex.html','Azeline':'group-azeline.html','TemanVirtual':'group-temanvirtual.html','VirtuaSpace':'group-virtuaspace.html'};
+if(allowedGroup&&groupPage[allowedGroup]){
+showToast('Kamu hanya bisa mengakses group '+allowedGroup+'!','error');
+setTimeout(function(){window.location.href=groupPage[allowedGroup]},1500);
+return
+}
+showToast('Kamu tidak memiliki akses ke group ini!','error');return
+}
+saveUserGroup(g);
+document.querySelectorAll('.group-card').forEach(function(c){c.classList.remove('selected')});
+event.currentTarget.classList.add('selected');
+showToast('Group '+g+' dipilih! Mengalihkan...');
+setTimeout(function(){window.location.href=url},600)
+}
+function updateGroupStats(){
+var uploads=getUploads();var users=getUsers();
+var groups=['narex','azeline','temanvirtual','virtuaspace'];
+var groupNames={narex:'Narex',azeline:'Azeline',temanvirtual:'TemanVirtual',virtuaspace:'VirtuaSpace'};
+groups.forEach(function(g){
+var gn=groupNames[g];
+document.getElementById(g+'Photos').innerText=uploads.filter(function(u){return u.group===gn&&u.type==='photo'}).length;
+document.getElementById(g+'Videos').innerText=uploads.filter(function(u){return u.group===gn&&u.type==='video'}).length;
+document.getElementById(g+'Members').innerText=users.filter(function(u){return u.group===gn}).length
+})
+}
+document.addEventListener('click',function(e){var menu=document.getElementById('navMenu');var nav=document.querySelector('.nav-toggle');if(!nav.contains(e.target)&&menu.classList.contains('active')){menu.classList.remove('active')}});
+initStars();
+var user=getCurrentUser();if(!user){window.location.href='login.html'}
+updateGroupStats();
+</script>
+</body>
+</html>

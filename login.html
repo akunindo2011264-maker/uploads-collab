@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Login ke Collab-Uploads - Platform upload foto dan video">
+<meta name="theme-color" content="#0f0f19">
+<title>Login - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.12);--text:#fff;--text-dim:#aaa;--text-dimmer:#777;--glow:rgba(0,210,255,0.4);--glow-strong:rgba(0,210,255,0.7);--radius-sm:10px;--radius:16px;--radius-lg:24px;--transition:all 0.35s cubic-bezier(0.4,0,0.2,1);--danger:#ff4757}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7.woff2') format('woff2');font-weight:900;font-display:swap}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden;display:flex;justify-content:center;align-items:center;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(0,0,0,0.8) 0%,rgba(5,5,20,0.7) 50%,rgba(0,0,0,0.8) 100%);z-index:-2}
+body::after{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,210,255,0.08) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(58,123,213,0.06) 0%,transparent 50%);z-index:-1;animation:bgShift 20s ease-in-out infinite}
+@keyframes bgShift{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(1%,-1%) rotate(1deg)}66%{transform:translate(-1%,1%) rotate(-1deg)}}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 8px 3px rgba(255,255,255,0.7),0 0 20px 5px rgba(255,255,255,0.3)}
+.star.bright{box-shadow:0 0 12px 5px rgba(255,255,255,0.9),0 0 30px 8px rgba(255,255,255,0.5)}
+.star.blue{background:#00d2ff;box-shadow:0 0 10px 4px rgba(0,210,255,0.8),0 0 25px 6px rgba(0,210,255,0.4)}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.7) translateY(0)}25%{opacity:0.6;transform:scale(1.1) translateY(-2px)}50%{opacity:1;transform:scale(1.5) translateY(-4px)}75%{opacity:0.6;transform:scale(1.1) translateY(-2px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px var(--glow)}50%{box-shadow:0 0 50px var(--glow-strong)}}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes borderGlow{0%,100%{border-color:rgba(255,255,255,0.12)}50%{border-color:rgba(0,210,255,0.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.auth-container{animation:slideUp 0.6s ease-out}
+.auth-box{background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:var(--radius-lg);padding:55px 45px;width:450px;max-width:95vw;text-align:center;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.05);animation:borderGlow 5s ease-in-out infinite;position:relative;overflow:hidden}
+.auth-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;background:linear-gradient(135deg,transparent 30%,rgba(0,210,255,0.12) 50%,transparent 70%);z-index:-1;border-radius:var(--radius-lg);animation:shimmer 6s linear infinite;background-size:200% 200%}
+.auth-box .logo-icon{width:70px;height:70px;margin:0 auto 20px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:35px;font-weight:900;animation:float 4s ease-in-out infinite,pulse 3s ease-in-out infinite;box-shadow:0 15px 40px rgba(0,210,255,0.4)}
+.auth-box h1{font-size:36px;font-weight:900;letter-spacing:5px;margin-bottom:5px;background:linear-gradient(135deg,#00d2ff 0%,#928dab 50%,#3a7bd5 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientFlow 4s ease infinite;text-transform:uppercase}
+.auth-box .subtitle{font-size:12px;color:var(--text-dim);margin-bottom:30px;letter-spacing:3px;text-transform:uppercase}
+.auth-box .divider{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);margin:0 auto 25px;border-radius:2px}
+.input-group{margin-bottom:18px;text-align:left;position:relative}
+.input-group label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.input-group input{width:100%;padding:14px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:15px;outline:none;transition:var(--transition);font-family:inherit}
+.input-group input:focus{border-color:var(--primary);box-shadow:0 0 25px rgba(0,210,255,0.2);background:rgba(255,255,255,0.07)}
+.input-group input::placeholder{color:var(--text-dimmer)}
+.input-group .input-icon{position:absolute;right:16px;top:38px;font-size:16px;color:var(--text-dimmer);pointer-events:none}
+.password-toggle{position:absolute;right:16px;top:38px;font-size:16px;color:var(--text-dimmer);cursor:pointer;background:none;border:none;z-index:2}
+.remember-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;font-size:13px;color:var(--text-dim)}
+.remember-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.remember-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
+.remember-row a{color:var(--primary);text-decoration:none;font-weight:600;transition:var(--transition)}
+.remember-row a:hover{text-decoration:underline}
+.btn{width:100%;padding:16px;border-radius:var(--radius);border:none;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+.btn:hover::after{width:400px;height:400px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--text);box-shadow:0 10px 30px rgba(0,210,255,0.3);margin-bottom:15px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 50px var(--glow-strong)}
+.btn-primary:active{transform:scale(0.98)}
+.error-msg{background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);color:var(--danger);padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:15px;display:none;animation:shake 0.4s ease-out}
+.error-msg.show{display:block}
+.success-msg{background:rgba(46,213,115,0.1);border:1px solid rgba(46,213,115,0.3);color:#2ed573;padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:15px;display:none}
+.success-msg.show{display:block}
+.switch-text{margin-top:20px;font-size:13px;color:var(--text-dim)}
+.switch-text a{color:var(--primary);text-decoration:none;font-weight:700;transition:var(--transition)}
+.switch-text a:hover{text-decoration:underline}
+.social-login{display:flex;gap:12px;margin-top:20px;justify-content:center}
+.social-btn{width:45px;height:45px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--transition)}
+.social-btn:hover{background:rgba(0,210,255,0.1);border-color:var(--primary);transform:translateY(-2px)}
+.nav-toggle{position:fixed;top:25px;right:25px;z-index:1000}
+.hamburger{width:44px;height:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:4px;transition:var(--transition)}
+.hamburger span{width:100%;height:3px;background:var(--text);border-radius:3px;transition:var(--transition);transform-origin:center}
+.hamburger:hover span{background:var(--primary)}
+.nav-menu{position:absolute;top:55px;right:0;background:rgba(10,10,20,0.97);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-radius:var(--radius);padding:20px;min-width:220px;display:none;flex-direction:column;gap:8px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8);animation:scaleIn 0.2s ease-out;transform-origin:top right}
+.nav-menu.active{display:flex}
+.nav-menu a{color:var(--text);text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm);transition:var(--transition);font-size:14px;font-weight:500}
+.nav-menu a:hover{background:rgba(0,210,255,0.1);color:var(--primary)}
+.nav-menu .nav-divider{height:1px;background:var(--border);margin:5px 0}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(46,213,115,0.95);color:#000;padding:14px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:2000;animation:slideUp 0.3s ease-out;box-shadow:0 10px 30px rgba(46,213,115,0.4);display:none}
+.toast.show{display:block}
+.toast.error{background:rgba(255,71,87,0.95);color:#fff;box-shadow:0 10px 30px rgba(255,71,87,0.4)}
+@media(max-width:480px){.auth-box{padding:40px 25px}.auth-box h1{font-size:28px}.social-login{gap:8px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="index.html">🏠 Home</a>
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="pilih-group.html">👥 Pilih Group</a>
+<a href="chat-global.html">💬 Chat Global</a>
+<a href="profile.html">👤 Profile</a>
+<div class="nav-divider"></div>
+<a href="#" onclick="logout()" style="color:#ff4757">🚪 Logout</a>
+</div>
+</nav>
+<div class="auth-container">
+<div class="auth-box">
+<div class="logo-icon">CU</div>
+<h1>Collab-Uploads</h1>
+<p class="subtitle">Login ke Akun Kamu</p>
+<div class="divider"></div>
+<div class="error-msg" id="errorMsg"></div>
+<div class="success-msg" id="successMsg"></div>
+<form id="loginForm">
+<div class="input-group">
+<label>Username atau Nomor Telepon</label>
+<input type="text" id="username" placeholder="Masukkan username atau nomor telepon" required autocomplete="username">
+<span class="input-icon">👤</span>
+</div>
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Masukkan password" required autocomplete="current-password">
+<button type="button" class="password-toggle" onclick="togglePassword()" title="Tampilkan password">👁</button>
+</div>
+<div class="remember-row">
+<label><input type="checkbox" id="rememberMe"> Ingat saya</label>
+<a href="#">Lupa password?</a>
+</div>
+<button type="submit" class="btn btn-primary">login</button>
+</form>
+<div class="social-login">
+<button class="social-btn" title="Google">G</button>
+<button class="social-btn" title="Facebook">f</button>
+<button class="social-btn" title="Twitter">X</button>
+<button class="social-btn" title="Discord">D</button>
+</div>
+<p class="switch-text">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+</div>
+</div>
+<script>
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<180;t++){var n=document.createElement('div');var r=Math.random();if(r<0.08)n.classList.add('star','blue');else if(r<0.25)n.classList.add('star','bright');else n.classList.add('star');var s=Math.random()*4+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=Math.random()*100+'%';n.style.top=Math.random()*100+'%';n.style.setProperty('--duration',(Math.random()*4+2)+'s');n.style.setProperty('--delay',(Math.random()*8)+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){try{return JSON.parse(localStorage.getItem('currentUser')||'null')}catch(e){return null}}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function showToast(m,t){var toast=document.getElementById('toast');toast.innerText=m;toast.className='toast '+(t||'');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)}
+function login(u,p){
+var users=JSON.parse(localStorage.getItem('users')||'[]');
+var user=users.find(function(e){return(e.username===u||e.phone===u)&&e.password===p});
+if(user){localStorage.setItem('currentUser',JSON.stringify(user));return{success:true}}
+return{success:false,message:'Username atau password salah. Silakan coba lagi.'}
+}
+function togglePassword(){var p=document.getElementById('password');var btn=document.querySelector('.password-toggle');if(p.type==='password'){p.type='text';btn.innerText='🙈'}else{p.type='password';btn.innerText='👁'}}
+document.addEventListener('click',function(e){var menu=document.getElementById('navMenu');var nav=document.querySelector('.nav-toggle');if(!nav.contains(e.target)&&menu.classList.contains('active')){menu.classList.remove('active')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('navMenu').classList.remove('active')}});
+initStars();
+if(getCurrentUser()){window.location.href='dashboard.html'}
+var remembered=localStorage.getItem('rememberedUser');
+if(remembered){var ru=JSON.parse(remembered);document.getElementById('username').value=ru.username||'';document.getElementById('rememberMe').checked=true}
+document.getElementById('loginForm').addEventListener('submit',function(e){
+e.preventDefault();
+var username=document.getElementById('username').value.trim();
+var password=document.getElementById('password').value;
+var errorMsg=document.getElementById('errorMsg');
+var successMsg=document.getElementById('successMsg');
+errorMsg.classList.remove('show');
+successMsg.classList.remove('show');
+if(!username||!password){errorMsg.innerText='Mohon isi semua field.';errorMsg.classList.add('show');return}
+var result=login(username,password);
+if(result.success){
+if(document.getElementById('rememberMe').checked){localStorage.setItem('rememberedUser',JSON.stringify({username:username}))}else{localStorage.removeItem('rememberedUser')}
+successMsg.innerText='Login berhasil! Mengalihkan...';
+successMsg.classList.add('show');
+setTimeout(function(){window.location.href='dashboard.html'},800)
+}else{
+errorMsg.innerText=result.message;
+errorMsg.classList.add('show');
+document.getElementById('password').value='';
+document.getElementById('password').focus()
+}
+});
+</script>
+</body>
+</html>

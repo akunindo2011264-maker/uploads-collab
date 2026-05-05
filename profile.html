@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Profile - Collab-Uploads">
+<meta name="theme-color" content="#0f0f19">
+<title>Profile - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.1);--text:#fff;--dim:#aaa;--dimmer:#666;--glow:rgba(0,210,255,0.4);--radius:16px;--radius-sm:10px;--transition:all 0.35s cubic-bezier(0.4,0,0.2,1);--success:#2ed573;--danger:#ff4757;--warning:#ffa502}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:-2}
+body::after{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,210,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(146,141,171,0.04) 0%,transparent 50%);z-index:-1}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 6px 2px rgba(255,255,255,0.7)}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(0.7)}50%{opacity:1;transform:scale(1.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px var(--glow)}50%{box-shadow:0 0 50px rgba(0,210,255,0.6)}}
+.profile-wrapper{max-width:900px;margin:0 auto;padding:25px;animation:slideUp 0.6s ease-out}
+.profile-header{background:var(--glass);backdrop-filter:blur(30px);border-radius:var(--radius);padding:40px;margin-bottom:25px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,0.5);text-align:center;position:relative;overflow:hidden}
+.profile-header::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
+.profile-avatar-container{position:relative;width:120px;height:120px;margin:0 auto 20px}
+.profile-avatar{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 15px 40px rgba(0,210,255,0.4);animation:float 4s ease-in-out infinite,pulse 3s ease-in-out infinite}
+.profile-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatar-edit-btn{position:absolute;bottom:5px;right:5px;width:36px;height:36px;border-radius:50%;background:var(--primary);border:3px solid var(--dark);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.avatar-edit-btn:hover{transform:scale(1.1);background:#fff;color:var(--dark)}
+.profile-header h1{font-size:28px;font-weight:800;margin-bottom:5px}
+.profile-header .username-handle{font-size:13px;color:var(--dim);margin-bottom:12px}
+.profile-header .user-bio{font-size:14px;color:var(--dim);max-width:500px;margin:0 auto 18px;line-height:1.6}
+.profile-header .user-stats{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+.user-stat{text-align:center}
+.user-stat .stat-num{font-size:24px;font-weight:800;background:linear-gradient(135deg,#00d2ff,#928dab);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.user-stat .stat-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-top:3px}
+.role-badge{display:inline-block;padding:6px 18px;border-radius:25px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:15px}
+.role-owner{background:linear-gradient(135deg,#ff6b6b,#ee5a24);color:#fff}
+.role-admin{background:linear-gradient(135deg,#ffa502,#ff6348);color:#fff}
+.role-member{background:linear-gradient(135deg,#2ed573,#7bed9f);color:#000}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:25px}
+.profile-card{background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);padding:28px;border:1px solid var(--border);transition:var(--transition);animation:scaleIn 0.4s ease-out}
+.profile-card:hover{border-color:rgba(0,210,255,0.2)}
+.profile-card.full-width{grid-column:1/-1}
+.profile-card h2{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.profile-card h2 .card-icon{font-size:22px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:14px;outline:none;font-family:inherit;transition:var(--transition)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 20px rgba(0,210,255,0.15)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group input[type="file"]{padding:10px;cursor:pointer}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info-list{list-style:none}
+.info-list li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.info-list li:last-child{border-bottom:none}
+.info-list .info-label{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:2px}
+.info-list .info-value{color:var(--text);text-align:right;font-weight:500}
+.activity-list{max-height:350px;overflow-y:auto}
+.activity-list::-webkit-scrollbar{width:4px}
+.activity-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:4px}
+.activity-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.activity-dot.photo{background:#00d2ff}
+.activity-dot.video{background:#ffa502}
+.activity-dot.login{background:#2ed573}
+.activity-text{flex:1;color:var(--dim)}
+.activity-text strong{color:var(--text)}
+.activity-time{font-size:11px;color:var(--dimmer);white-space:nowrap}
+.btn{padding:12px 24px;border-radius:12px;border:none;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;transition:var(--transition);text-decoration:none;display:inline-block;text-align:center;text-transform:uppercase}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 25px rgba(0,210,255,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 40px var(--glow)}
+.btn-outline{background:transparent;color:#fff;border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary);background:rgba(0,210,255,0.06)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#000}
+.btn-full{width:100%}
+.nav-toggle{position:fixed;top:25px;right:25px;z-index:1000}
+.hamburger{width:44px;height:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:4px}
+.hamburger span{width:100%;height:3px;background:var(--text);border-radius:3px;transition:var(--transition)}
+.hamburger:hover span{background:var(--primary)}
+.nav-menu{position:absolute;top:55px;right:0;background:rgba(10,10,20,0.97);backdrop-filter:blur(40px);border-radius:var(--radius);padding:20px;min-width:220px;display:none;flex-direction:column;gap:8px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.nav-menu.active{display:flex}
+.nav-menu a{color:var(--text);text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm);transition:var(--transition);font-size:14px}
+.nav-menu a:hover{background:rgba(0,210,255,0.1);color:var(--primary)}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:14px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:3000;animation:slideUp 0.3s ease-out;display:none}
+.toast.show{display:block}
+.toast-success{background:rgba(46,213,115,0.95);color:#000}
+.toast-error{background:rgba(255,71,87,0.95);color:#fff}
+@media(max-width:768px){.profile-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.profile-header{padding:30px 20px}.profile-header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="pilih-group.html">👥 Pilih Group</a>
+<a href="chat-global.html">💬 Chat Global</a>
+<a href="profile.html">👤 Profile</a>
+<a href="#" onclick="logout()" style="color:#ff4757">🚪 Logout</a>
+</div>
+</nav>
+<div class="profile-wrapper">
+<div class="profile-header">
+<div class="profile-avatar-container">
+<div class="profile-avatar" id="profileAvatar"></div>
+<button class="avatar-edit-btn" onclick="document.getElementById('avatarInput').click()" title="Ganti foto profile">📷</button>
+</div>
+<h1 id="profileName"></h1>
+<p class="username-handle" id="profileHandle"></p>
+<div id="profileRoleBadge"></div>
+<p class="user-bio" id="profileBio">Belum ada bio. Edit profile untuk menambahkan bio.</p>
+<div class="user-stats">
+<div class="user-stat"><div class="stat-num" id="statUploads">0</div><div class="stat-lbl">Upload</div></div>
+<div class="user-stat"><div class="stat-num" id="statPhotos">0</div><div class="stat-lbl">Foto</div></div>
+<div class="user-stat"><div class="stat-num" id="statVideos">0</div><div class="stat-lbl">Video</div></div>
+<div class="user-stat"><div class="stat-num" id="statGroup"></div><div class="stat-lbl">Group</div></div>
+</div>
+</div>
+<div class="profile-grid">
+<div class="profile-card">
+<h2><span class="card-icon">✏️</span>Edit Profile</h2>
+<input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarChange(event)">
+<form id="profileForm">
+<div class="form-group"><label>Username</label><input type="text" id="editUsername" placeholder="Username"></div>
+<div class="form-group"><label>Nomor Telepon</label><input type="text" id="editPhone" placeholder="Nomor telepon"></div>
+<div class="form-group"><label>Bio</label><textarea id="editBio" placeholder="Tulis bio singkat tentang dirimu..."></textarea></div>
+<div class="form-group"><label>Password Baru (kosongkan jika tidak ingin mengubah)</label><input type="password" id="editPassword" placeholder="Password baru"></div>
+<button type="submit" class="btn btn-primary btn-full">Simpan Perubahan</button>
+</form>
+</div>
+<div class="profile-card">
+<h2><span class="card-icon">ℹ️</span>Informasi Akun</h2>
+<ul class="info-list">
+<li><span class="info-label">Username</span><span class="info-value" id="infoUsername">-</span></li>
+<li><span class="info-label">Nomor Telepon</span><span class="info-value" id="infoPhone">-</span></li>
+<li><span class="info-label">Role</span><span class="info-value" id="infoRole">-</span></li>
+<li><span class="info-label">Group</span><span class="info-value" id="infoGroup">-</span></li>
+<li><span class="info-label">ID Akun</span><span class="info-value" id="infoId">-</span></li>
+<li><span class="info-label">Bergabung</span><span class="info-value" id="infoJoinDate">-</span></li>
+</ul>
+</div>
+<div class="profile-card full-width">
+<h2><span class="card-icon">🕐</span>Aktivitas Terbaru</h2>
+<div class="activity-list" id="activityList">
+<div class="activity-item"><div class="activity-dot login"></div><div class="activity-text"><strong>Kamu</strong> membuat akun</div><div class="activity-time">-</div></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<150;t++){var n=document.createElement('div');n.classList.add('star');var s=Math.random()*4+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=Math.random()*100+'%';n.style.top=Math.random()*100+'%';n.style.setProperty('--duration',(Math.random()*4+2)+'s');n.style.setProperty('--delay',(Math.random()*8)+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('currentUser')||'null')}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function getUsers(){return JSON.parse(localStorage.getItem('users')||'[]')}
+function saveUsers(u){localStorage.setItem('users',JSON.stringify(u))}
+function getUploads(){return JSON.parse(localStorage.getItem('uploads')||'[]')}
+function showToast(m,t){var toast=document.getElementById('toast');toast.innerText=m;toast.className='toast toast-'+(t||'success');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)}
+function loadProfile(){
+var user=getCurrentUser();if(!user){window.location.href='login.html'}
+var avatar=document.getElementById('profileAvatar');
+if(user.profilePic){avatar.innerHTML='<img src="'+user.profilePic+'" alt="Profile">'}
+else{avatar.innerText=user.username.charAt(0).toUpperCase()}
+document.getElementById('profileName').innerText=user.username;
+document.getElementById('profileHandle').innerText='@'+user.username.toLowerCase();
+var roleClass='role-'+user.role;
+document.getElementById('profileRoleBadge').innerHTML='<span class="role-badge '+roleClass+'">'+user.role+'</span>';
+if(user.bio){document.getElementById('profileBio').innerText=user.bio}
+document.getElementById('editUsername').value=user.username;
+document.getElementById('editPhone').value=user.phone||'';
+document.getElementById('editBio').value=user.bio||'';
+document.getElementById('infoUsername').innerText=user.username;
+document.getElementById('infoPhone').innerText=user.phone||'-';
+document.getElementById('infoRole').innerText=user.role.toUpperCase();
+document.getElementById('infoGroup').innerText=user.group||'Belum dipilih';
+document.getElementById('infoId').innerText=user.id;
+document.getElementById('infoJoinDate').innerText=user.joinDate||new Date(user.id).toLocaleDateString();
+var uploads=getUploads().filter(function(u){return u.uploader===user.username});
+document.getElementById('statUploads').innerText=uploads.length;
+document.getElementById('statPhotos').innerText=uploads.filter(function(u){return u.type==='photo'}).length;
+document.getElementById('statVideos').innerText=uploads.filter(function(u){return u.type==='video'}).length;
+document.getElementById('statGroup').innerText=user.group||'-';
+var activityList=document.getElementById('activityList');
+var recent=uploads.slice(-5).reverse();
+var html='';
+recent.forEach(function(u){var icon=u.type==='photo'?'photo':'video';html+='<div class="activity-item"><div class="activity-dot '+icon+'"></div><div class="activity-text"><strong>Kamu</strong> upload '+u.type+': '+u.fileName+'</div><div class="activity-time">'+new Date(u.timestamp).toLocaleDateString()+'</div></div>'});
+if(html===''){html='<div class="activity-item"><div class="activity-dot login"></div><div class="activity-text"><strong>Kamu</strong> belum memiliki aktivitas upload</div><div class="activity-time">-</div></div>'}
+activityList.innerHTML=html
+}
+function handleAvatarChange(e){
+var file=e.target.files[0];if(!file)return;
+var reader=new FileReader();
+reader.onload=function(ev){
+var user=getCurrentUser();user.profilePic=ev.target.result;
+localStorage.setItem('currentUser',JSON.stringify(user));
+var users=getUsers();var idx=users.findIndex(function(u){return u.id===user.id});
+if(idx!==-1){users[idx].profilePic=ev.target.result;saveUsers(users)}
+showToast('Foto profile berhasil diperbarui!');loadProfile()
+};
+reader.readAsDataURL(file)
+}
+document.getElementById('profileForm').addEventListener('submit',function(e){
+e.preventDefault();
+var user=getCurrentUser();
+var username=document.getElementById('editUsername').value.trim();
+var phone=document.getElementById('editPhone').value.trim();
+var bio=document.getElementById('editBio').value.trim();
+var password=document.getElementById('editPassword').value;
+if(!username){showToast('Username tidak boleh kosong!','error');return}
+var users=getUsers();
+var existing=users.find(function(u){return u.username===username&&u.id!==user.id});
+if(existing){showToast('Username sudah digunakan!','error');return}
+user.username=username;user.phone=phone;user.bio=bio;
+if(password){user.password=password}
+localStorage.setItem('currentUser',JSON.stringify(user));
+var idx=users.findIndex(function(u){return u.id===user.id});
+if(idx!==-1){users[idx]=user;saveUsers(users)}
+showToast('Profile berhasil diperbarui!');loadProfile()
+});
+document.addEventListener('click',function(e){var menu=document.getElementById('navMenu');var nav=document.querySelector('.nav-toggle');if(!nav.contains(e.target)&&menu.classList.contains('active')){menu.classList.remove('active')}});
+initStars();loadProfile();
+</script>
+</body>
+</html>

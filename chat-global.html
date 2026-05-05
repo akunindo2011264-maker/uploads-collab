@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Global - Collab-Uploads</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#00d2ff;--secondary:#3a7bd5;--dark:#0f0f19;--glass:rgba(15,15,25,0.85);--border:rgba(255,255,255,0.1);--text:#fff;--dim:#aaa;--dimmer:#666;--glow:rgba(0,210,255,0.4);--radius:16px;--radius-sm:10px;--transition:all 0.3s ease}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:url('https://qu.ax/uDV18') no-repeat center center fixed;background-size:cover;min-height:100vh;color:var(--text);position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:-2}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);box-shadow:0 0 6px 2px rgba(255,255,255,0.8)}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(0.8)}50%{opacity:1;transform:scale(1.4)}}
+.chat-wrapper{display:flex;height:100vh;max-width:1400px;margin:0 auto;padding:15px;gap:15px}
+.chat-sidebar{width:300px;min-width:300px;background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.5)}
+.chat-main{flex:1;background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.5)}
+.chat-private{width:350px;min-width:350px;background:var(--glass);backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.5)}
+.sidebar-header{padding:20px;border-bottom:1px solid var(--border);text-align:center}
+.sidebar-header h2{font-size:18px;font-weight:700;background:linear-gradient(135deg,#00d2ff,#928dab);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.sidebar-header .online-count{font-size:11px;color:var(--dim);margin-top:5px}
+.room-list{flex:1;overflow-y:auto;padding:10px}
+.room-list::-webkit-scrollbar{width:4px}
+.room-list::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+.room-item{padding:14px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);margin-bottom:5px;display:flex;align-items:center;gap:12px;border:1px solid transparent}
+.room-item:hover,.room-item.active{background:rgba(0,210,255,0.08);border-color:rgba(0,210,255,0.25)}
+.room-item .room-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.room-icon.global{background:linear-gradient(135deg,#00d2ff,#3a7bd5)}
+.room-icon.narex{background:linear-gradient(135deg,#ff6b6b,#ee5a24)}
+.room-icon.azeline{background:linear-gradient(135deg,#a29bfe,#6c5ce7)}
+.room-icon.temanvirtual{background:linear-gradient(135deg,#2ed573,#7bed9f)}
+.room-icon.virtuaspace{background:linear-gradient(135deg,#ffa502,#ff6348)}
+.room-item .room-info{flex:1;min-width:0}
+.room-item .room-name{font-size:14px;font-weight:600;color:#fff}
+.room-item .room-last{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.room-item .room-badge{background:var(--primary);color:#000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px}
+.chat-header{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.chat-header .header-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.chat-header .header-info{flex:1}
+.chat-header .header-name{font-size:16px;font-weight:700}
+.chat-header .header-status{font-size:11px;color:var(--dim)}
+.chat-header .header-actions{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:16px}
+.icon-btn:hover{background:rgba(0,210,255,0.1);border-color:var(--primary)}
+.messages-container{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:8px}
+.messages-container::-webkit-scrollbar{width:5px}
+.messages-container::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:5px}
+.message{display:flex;gap:10px;max-width:75%;animation:msgIn 0.3s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.message.sent{margin-left:auto;flex-direction:row-reverse}
+.message .msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.message.sent .msg-avatar{background:linear-gradient(135deg,#00d2ff,#3a7bd5)}
+.message.received .msg-avatar{background:linear-gradient(135deg,#ffa502,#ff6348)}
+.message .msg-content{background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:18px;border:1px solid var(--border)}
+.message.sent .msg-content{background:rgba(0,210,255,0.12);border-color:rgba(0,210,255,0.25);border-radius:18px 18px 4px 18px}
+.message.received .msg-content{border-radius:18px 18px 18px 4px}
+.message .msg-sender{font-size:11px;font-weight:700;color:var(--primary);margin-bottom:3px}
+.message .msg-text{font-size:14px;color:#e0e0e0;line-height:1.5;word-break:break-word}
+.message .msg-time{font-size:10px;color:var(--dimmer);margin-top:4px;text-align:right}
+.message .msg-image{max-width:250px;max-height:250px;border-radius:12px;cursor:pointer;margin-top:5px}
+.message .msg-file{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.3);padding:8px 12px;border-radius:8px;margin-top:5px;text-decoration:none;color:#fff;font-size:12px}
+.date-divider{text-align:center;margin:15px 0;position:relative}
+.date-divider span{background:rgba(0,0,0,0.5);padding:5px 15px;border-radius:20px;font-size:11px;color:var(--dim);position:relative;z-index:1}
+.date-divider::before{content:'';position:absolute;top:50%;left:0;width:100%;height:1px;background:var(--border);z-index:0}
+.typing-indicator{display:flex;align-items:center;gap:8px;padding:5px 20px;font-size:12px;color:var(--dim)}
+.typing-dots{display:flex;gap:3px}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:typingBounce 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+.chat-input-area{padding:15px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end}
+.chat-input-area textarea{flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:24px;padding:12px 18px;color:#fff;font-size:14px;resize:none;outline:none;font-family:inherit;max-height:120px;transition:var(--transition)}
+.chat-input-area textarea:focus{border-color:var(--primary);box-shadow:0 0 20px rgba(0,210,255,0.15)}
+.chat-input-area textarea::placeholder{color:var(--dimmer)}
+.send-btn{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#00d2ff,#3a7bd5);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--transition);flex-shrink:0}
+.send-btn:hover{transform:scale(1.05);box-shadow:0 10px 30px var(--glow)}
+.attach-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:16px;flex-shrink:0}
+.attach-btn:hover{background:rgba(0,210,255,0.1);border-color:var(--primary)}
+.user-list{flex:1;overflow-y:auto;padding:10px}
+.user-list::-webkit-scrollbar{width:4px}
+.user-list::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+.user-item{padding:12px 14px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.user-item:hover{background:rgba(0,210,255,0.06)}
+.user-item .user-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.user-item .user-info{flex:1;min-width:0}
+.user-item .user-name{font-size:13px;font-weight:600}
+.user-item .user-role{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.user-item .online-dot{width:8px;height:8px;border-radius:50%;background:#2ed573;flex-shrink:0}
+.search-input{width:100%;padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:#fff;font-size:13px;outline:none;margin-bottom:10px}
+.search-input:focus{border-color:var(--primary)}
+.private-header{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.private-header .back-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--transition)}
+.private-header .back-btn:hover{background:rgba(255,255,255,0.06)}
+.nav-toggle{position:fixed;top:20px;right:20px;z-index:200}
+.hamburger{width:40px;height:30px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.hamburger span{width:100%;height:3px;background:#fff;border-radius:3px;transition:all 0.3s}
+.nav-menu{position:absolute;top:50px;right:0;background:rgba(15,15,25,0.97);backdrop-filter:blur(20px);border-radius:15px;padding:15px;min-width:200px;display:none;flex-direction:column;gap:10px;border:1px solid var(--border);z-index:200}
+.nav-menu.active{display:flex}
+.nav-menu a{color:#fff;text-decoration:none;padding:10px 15px;border-radius:10px;transition:all 0.3s;font-size:14px}
+.nav-menu a:hover{background:rgba(0,210,255,0.1)}
+.empty-chat{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dimmer);text-align:center;padding:40px}
+.empty-chat .empty-icon{font-size:70px;margin-bottom:20px;opacity:0.5}
+.empty-chat h3{font-size:18px;margin-bottom:8px;color:var(--dim)}
+.empty-chat p{font-size:13px}
+@media(max-width:1200px){.chat-private{display:none}.chat-private.open{display:flex;position:fixed;top:0;right:0;width:100%;height:100%;z-index:150;border-radius:0}}
+@media(max-width:768px){.chat-sidebar{display:none}.chat-sidebar.open{display:flex;position:fixed;top:0;left:0;width:100%;height:100%;z-index:150;border-radius:0}.chat-main{border-radius:0}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<nav class="nav-toggle">
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+<div class="nav-menu" id="navMenu">
+<a href="dashboard.html">Dashboard</a>
+<a href="pilih-group.html">Group</a>
+<a href="chat-global.html">Chat Global</a>
+<a href="profile.html">Profile</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
+</nav>
+<div class="chat-wrapper">
+<div class="chat-sidebar" id="chatSidebar">
+<div class="sidebar-header">
+<h2>Chat Rooms</h2>
+<p class="online-count" id="onlineCount">0 online</p>
+</div>
+<div class="room-list" id="roomList">
+<div class="room-item active" onclick="switchRoom('global','Chat Global','🌍','global')">
+<div class="room-icon global">🌍</div>
+<div class="room-info"><div class="room-name">Chat Global</div><div class="room-last">Semua pengguna</div></div>
+<span class="room-badge" id="globalBadge">0</span>
+</div>
+<div class="room-item" onclick="switchRoom('narex','Group Narex','💀','narex')">
+<div class="room-icon narex">💀</div>
+<div class="room-info"><div class="room-name">Group Narex</div><div class="room-last">Group komunitas Narex</div></div>
+<span class="room-badge" id="narexBadge">0</span>
+</div>
+<div class="room-item" onclick="switchRoom('azeline','Group Azeline','🌸','azeline')">
+<div class="room-icon azeline">🌸</div>
+<div class="room-info"><div class="room-name">Group Azeline</div><div class="room-last">Group komunitas Azeline</div></div>
+<span class="room-badge" id="azelineBadge">0</span>
+</div>
+<div class="room-item" onclick="switchRoom('temanvirtual','Group TemanVirtual','🤖','temanvirtual')">
+<div class="room-icon temanvirtual">🤖</div>
+<div class="room-info"><div class="room-name">Group TemanVirtual</div><div class="room-last">Group komunitas TemanVirtual</div></div>
+<span class="room-badge" id="temanvirtualBadge">0</span>
+</div>
+<div class="room-item" onclick="switchRoom('virtuaspace','Group VirtuaSpace','🚀','virtuaspace')">
+<div class="room-icon virtuaspace">🚀</div>
+<div class="room-info"><div class="room-name">Group VirtuaSpace</div><div class="room-last">Group komunitas VirtuaSpace</div></div>
+<span class="room-badge" id="virtuaspaceBadge">0</span>
+</div>
+</div>
+</div>
+<div class="chat-main" id="chatMain">
+<div class="chat-header">
+<div class="header-icon" id="headerIcon">🌍</div>
+<div class="header-info">
+<div class="header-name" id="headerName">Chat Global</div>
+<div class="header-status" id="headerStatus">Semua pengguna online</div>
+</div>
+<div class="header-actions">
+<button class="icon-btn" onclick="toggleSidebar()" title="Rooms">💬</button>
+<button class="icon-btn" onclick="togglePrivate()" title="Private Chat">👤</button>
+</div>
+</div>
+<div class="messages-container" id="messagesContainer">
+<div class="empty-chat">
+<div class="empty-icon">💬</div>
+<h3>Mulai Percakapan</h3>
+<p>Kirim pesan pertama untuk memulai chat</p>
+</div>
+</div>
+<div class="typing-indicator" id="typingIndicator" style="display:none">
+<div class="typing-dots"><span></span><span></span><span></span></div>
+<span id="typingUser"></span> sedang mengetik...
+</div>
+<div class="chat-input-area">
+<button class="attach-btn" onclick="attachFile()">📎</button>
+<textarea id="messageInput" placeholder="Ketik pesan..." rows="1" onkeydown="handleKeyDown(event)"></textarea>
+<input type="file" id="fileInput" style="display:none" onchange="handleFileUpload(event)" accept="image/*,video/*">
+<button class="send-btn" onclick="sendMessage()">➤</button>
+</div>
+</div>
+<div class="chat-private" id="chatPrivate">
+<div class="private-header">
+<button class="back-btn" onclick="closePrivate()">←</button>
+<div class="header-info">
+<div class="header-name" id="privateChatName">Private Chat</div>
+<div class="header-status">Pesan pribadi</div>
+</div>
+</div>
+<input type="text" class="search-input" id="userSearch" placeholder="Cari user..." oninput="filterUsers()" style="margin:10px">
+<div class="user-list" id="userList"></div>
+<div class="messages-container" id="privateMessages" style="display:none"></div>
+<div class="chat-input-area" id="privateInputArea" style="display:none">
+<textarea id="privateMessageInput" placeholder="Ketik pesan pribadi..." rows="1" onkeydown="handlePrivateKeyDown(event)"></textarea>
+<button class="send-btn" onclick="sendPrivateMessage()">➤</button>
+</div>
+</div>
+</div>
+<input type="file" id="chatFileInput" style="display:none" onchange="handleChatFileUpload(event)" accept="image/*,video/*">
+<script>
+var currentRoom='global';
+var currentPrivateUser=null;
+var currentUser=getCurrentUser();
+function initStars(){var e=document.getElementById('stars');for(let t=0;t<150;t++){var n=document.createElement('div');n.classList.add('star');var s=3*Math.random()+1;n.style.width=s+'px';n.style.height=s+'px';n.style.left=100*Math.random()+'%';n.style.top=100*Math.random()+'%';n.style.setProperty('--duration',3*Math.random()+1.5+'s');n.style.setProperty('--delay',5*Math.random()+'s');e.appendChild(n)}}
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('currentUser')||'null')}
+function logout(){localStorage.removeItem('currentUser');window.location.href='login.html'}
+function getMessages(){return JSON.parse(localStorage.getItem('chatMessages')||'{}')}
+function saveMessages(m){localStorage.setItem('chatMessages',JSON.stringify(m))}
+function switchRoom(id,name,icon,type){
+currentRoom=id;
+document.getElementById('headerName').innerText=name;
+document.getElementById('headerIcon').innerText=icon;
+document.getElementById('headerIcon').className='header-icon '+type;
+document.querySelectorAll('.room-item').forEach(function(e){e.classList.remove('active')});
+event.target.closest('.room-item').classList.add('active');
+loadMessages()
+}
+function loadMessages(){
+var all=getMessages();
+var msgs=all[currentRoom]||[];
+var c=document.getElementById('messagesContainer');
+if(msgs.length===0){c.innerHTML='<div class="empty-chat"><div class="empty-icon">💬</div><h3>Mulai Percakapan</h3><p>Kirim pesan pertama</p></div>';return}
+var html='';var lastDate='';
+msgs.forEach(function(m){
+var d=new Date(m.timestamp).toLocaleDateString();
+if(d!==lastDate){html+='<div class="date-divider"><span>'+d+'</span></div>';lastDate=d}
+var cls=m.sender===currentUser.username?'sent':'received';
+var avatar=m.sender.charAt(0).toUpperCase();
+html+='<div class="message '+cls+'">';
+html+='<div class="msg-avatar">'+avatar+'</div>';
+html+='<div class="msg-content">';
+if(cls==='received')html+='<div class="msg-sender">'+m.sender+'</div>';
+if(m.file){html+='<div class="msg-text">'+m.text+'</div>';
+if(m.fileType==='image')html+='<img src="'+m.file+'" class="msg-image" onclick="window.open(\''+m.file+'\')">';
+else if(m.fileType==='video')html+='<video controls class="msg-image"><source src="'+m.file+'"></video>';
+else html+='<a href="'+m.file+'" class="msg-file" download>📎 '+m.fileName+'</a>'}
+else{html+='<div class="msg-text">'+m.text+'</div>'}
+html+='<div class="msg-time">'+new Date(m.timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div>';
+html+='</div></div>'
+});
+c.innerHTML=html;
+c.scrollTop=c.scrollHeight;
+updateBadges()
+}
+function sendMessage(){
+var input=document.getElementById('messageInput');
+var text=input.value.trim();
+if(!text&&!pendingFile)return;
+var all=getMessages();
+if(!all[currentRoom])all[currentRoom]=[];
+var msg={id:Date.now(),sender:currentUser.username,text:text||'📎 File',timestamp:new Date().toISOString(),room:currentRoom};
+if(pendingFile){msg.file=pendingFile.data;msg.fileType=pendingFile.type;msg.fileName=pendingFile.name;pendingFile=null}
+all[currentRoom].push(msg);
+saveMessages(all);
+input.value='';
+loadMessages()
+}
+var pendingFile=null;
+function attachFile(){document.getElementById('chatFileInput').click()}
+function handleChatFileUpload(e){
+var file=e.target.files[0];if(!file)return;
+var reader=new FileReader();
+reader.onload=function(ev){
+pendingFile={data:ev.target.result,type:file.type.startsWith('image')?'image':file.type.startsWith('video')?'video':'file',name:file.name};
+sendMessage()
+};
+reader.readAsDataURL(file)
+}
+function handleKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}}
+function toggleSidebar(){document.getElementById('chatSidebar').classList.toggle('open')}
+function togglePrivate(){document.getElementById('chatPrivate').classList.toggle('open');loadUserList()}
+function closePrivate(){document.getElementById('chatPrivate').classList.remove('open');currentPrivateUser=null;document.getElementById('userList').style.display='block';document.getElementById('privateMessages').style.display='none';document.getElementById('privateInputArea').style.display='none'}
+function loadUserList(){
+var users=JSON.parse(localStorage.getItem('users')||'[]');
+var l=document.getElementById('userList');
+var colors=['#ff6b6b','#ffa502','#2ed573','#00d2ff','#a29bfe','#ff6348','#7bed9f','#eccc68'];
+l.innerHTML=users.filter(function(u){return u.username!==currentUser.username}).map(function(u,i){
+return'<div class="user-item" onclick="openPrivateChat(\''+u.username+'\')"><div class="user-avatar" style="background:'+colors[i%colors.length]+'">'+u.username.charAt(0).toUpperCase()+'</div><div class="user-info"><div class="user-name">'+u.username+'</div><div class="user-role">'+u.role+'</div></div><div class="online-dot"></div></div>'
+}).join('')
+}
+function filterUsers(){var s=document.getElementById('userSearch').value.toLowerCase();document.querySelectorAll('.user-item').forEach(function(e){e.style.display=e.querySelector('.user-name').innerText.toLowerCase().includes(s)?'flex':'none'})}
+function openPrivateChat(u){
+currentPrivateUser=u;
+document.getElementById('privateChatName').innerText=u;
+document.getElementById('userList').style.display='none';
+document.getElementById('privateMessages').style.display='flex';
+document.getElementById('privateInputArea').style.display='flex';
+loadPrivateMessages()
+}
+function loadPrivateMessages(){
+var all=getMessages();var key=[currentUser.username,currentPrivateUser].sort().join('_');
+var msgs=all[key]||[];
+var c=document.getElementById('privateMessages');
+if(msgs.length===0){c.innerHTML='<div class="empty-chat"><div class="empty-icon">🔒</div><h3>Private Chat</h3><p>Kirim pesan pribadi ke '+currentPrivateUser+'</p></div>';return}
+c.innerHTML=msgs.map(function(m){var cls=m.sender===currentUser.username?'sent':'received';return'<div class="message '+cls+'"><div class="msg-content"><div class="msg-text">'+m.text+'</div><div class="msg-time">'+new Date(m.timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div></div></div>'}).join('');
+c.scrollTop=c.scrollHeight
+}
+function sendPrivateMessage(){
+var input=document.getElementById('privateMessageInput');
+var text=input.value.trim();if(!text||!currentPrivateUser)return;
+var all=getMessages();var key=[currentUser.username,currentPrivateUser].sort().join('_');
+if(!all[key])all[key]=[];
+all[key].push({id:Date.now(),sender:currentUser.username,text:text,timestamp:new Date().toISOString()});
+saveMessages(all);input.value='';loadPrivateMessages()
+}
+function handlePrivateKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendPrivateMessage()}}
+function updateBadges(){var all=getMessages();['global','narex','azeline','temanvirtual','virtuaspace'].forEach(function(r){var b=document.getElementById(r+'Badge');var msgs=all[r]||[];b.innerText=msgs.length;b.style.display=msgs.length>0?'inline':'none'})}
+initStars();
+if(!currentUser){window.location.href='login.html'}
+loadMessages();
+setInterval(loadMessages,5000);
+</script>
+</body>
+</html>
